@@ -110,6 +110,15 @@ const byName = {};
 for (const name in SOURCES) byName[noYear(name)] = SOURCES[name];
 const findSource = name => SOURCES[name] || byName[noYear(name)];
 
+// Shown when Cloudflare refuses a question (error 429): daily allowance used up, or too many questions at once.
+const TIRED = "aron-bot is tired now; please try again tomorrow";
+
+function showTired(root) {
+	root.querySelectorAll(".chat-message-assistant .chat-message-text").forEach(el => {
+		if (/^\s*Error:.*\b429\b/.test(el.textContent)) el.textContent = TIRED;
+	});
+}
+
 function linkSources(root) {
 	// links whose text is a file name: show the title and fix the address
 	root.querySelectorAll("a").forEach(a => {
@@ -204,5 +213,8 @@ customElements.whenDefined("chat-bubble-snippet").then(() => {
 	new MutationObserver(() => document.body.classList.toggle("chat-open", chat.classList.contains("expanded")))
 		.observe(chat, {attributes: true, attributeFilter: ["class"]});
 	linkSources(root);
-	new MutationObserver(() => linkSources(root)).observe(root, {childList: true, subtree: true, characterData: true});
+	new MutationObserver(() => {
+		linkSources(root);
+		showTired(root);
+	}).observe(root, {childList: true, subtree: true, characterData: true});
 });
