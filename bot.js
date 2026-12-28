@@ -176,15 +176,33 @@ const STYLE = `
 	.chat-send-button { background: none; color: #000033; border: none; padding: 0 6px; text-transform: lowercase; }
 	.chat-send-button:hover { background: #EEEEEE; }
 	.chat-empty-icon { display: none; }
+
+	/* wide screens: opens as a column on the right instead of a pop-up */
+	@media(min-width:1250px) {
+		.chat-bubble-widget { top: 12.5vh; bottom: auto; right: 2%; width: 27%; height: 75vh; pointer-events: none; }
+		.chat-window { position: static; width: 100%; max-width: none; height: 100%; box-sizing: border-box; transition: none; }
+		.bubble-button { position: absolute; top: 0; right: 0; }
+		.bubble-button:not(.hidden) { pointer-events: auto; }
+		.chat-input::placeholder { font-size: 14px; }
+	}
 `;
 
 customElements.whenDefined("chat-bubble-snippet").then(() => {
-	const root = document.querySelector("chat-bubble-snippet").shadowRoot;
+	const bot = document.querySelector("chat-bubble-snippet");
+	// wording (the text box's sample question is the placeholder in index.html)
+	bot.translations = {
+		chatTitle: "aron bot",
+		chatEmptyTitle: "ask aron-bot",
+		chatEmptyDescription: "ai can be wrong"
+	};
+	const root = bot.shadowRoot;
 	const sheet = new CSSStyleSheet();
 	sheet.replaceSync(STYLE);
 	root.adoptedStyleSheets = [...root.adoptedStyleSheets, sheet];
-	const title = root.querySelector(".chat-header-title span");
-	if (title) title.textContent = "aron bot";
+	// tell style.css when the chat is open, so it can make room
+	const chat = root.querySelector(".chat-window");
+	new MutationObserver(() => document.body.classList.toggle("chat-open", chat.classList.contains("expanded")))
+		.observe(chat, {attributes: true, attributeFilter: ["class"]});
 	linkSources(root);
 	new MutationObserver(() => linkSources(root)).observe(root, {childList: true, subtree: true, characterData: true});
 });

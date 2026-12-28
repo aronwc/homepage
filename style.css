@@ -135,3 +135,11 @@ chat-bubble-snippet {
 	--search-snippet-font-family: 'Gill Sans', 'verdana';
 	--search-snippet-border-radius: 4px;
 }
+
+/* wide screens: when the chat is open, shift the page left to make room (see bot.js) */
+@media(min-width:1250px) {
+	.chat-open .main {
+		left: 4%;
+		right: auto;
+	}
+}
