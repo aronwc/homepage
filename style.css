@@ -126,3 +126,12 @@ table.publications tr:nth-child(even of :not([hidden])) {
 	position: relative;
 	top: 0.1em;
 }
+
+chat-bubble-snippet {
+	--search-snippet-primary-color: #000033;
+	--search-snippet-primary-hover: #4C4C4C;
+	--search-snippet-user-message-bg: #000033;
+	--search-snippet-assistant-message-bg: #EEEEEE;
+	--search-snippet-font-family: 'Gill Sans', 'verdana';
+	--search-snippet-border-radius: 4px;
+}
