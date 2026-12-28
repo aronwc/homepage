@@ -72,3 +72,39 @@ table.publications tr:nth-child(even) {
         background-color: #EEEEEE;
 
 }
+
+.header {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 1em 2em;
+	margin-bottom: 1em;
+}
+
+.project {
+	display: flex;
+	align-items: flex-start;
+	margin-bottom: 1em;
+}
+
+.project img {
+	flex: none;
+	width: 96px;
+	margin: 6px 20px 0 0;
+	image-rendering: pixelated;
+}
+
+@media(max-width:700px) {
+	.project {
+		display: block;
+	}
+
+	.project img {
+		width: 64px;
+	}
+
+	.projects {
+		margin-left: 0;
+		margin-right: 0;
+	}
+}
