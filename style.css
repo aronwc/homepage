@@ -121,3 +121,8 @@ table.publications tr:nth-child(even of :not([hidden])) {
 .filters a.active {
 	background-color: #EEEEEE;
 }
+
+.dot {
+	position: relative;
+	top: 0.1em;
+}
