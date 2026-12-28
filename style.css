@@ -68,7 +68,7 @@ td {
 
 }
 
-table.publications tr:nth-child(even) {
+table.publications tr:nth-child(even of :not([hidden])) {
         background-color: #EEEEEE;
 
 }
@@ -108,4 +108,16 @@ table.publications tr:nth-child(even) {
 		margin-left: 0;
 		margin-right: 0;
 	}
+}
+
+.filters {
+	margin-bottom: 1em;
+}
+
+.filters a {
+	padding: 2px 6px;
+}
+
+.filters a.active {
+	background-color: #EEEEEE;
 }
