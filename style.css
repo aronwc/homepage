@@ -87,11 +87,12 @@ table.publications tr:nth-child(even) {
 	margin-bottom: 1em;
 }
 
-.project img {
+.project .icon {
 	flex: none;
-	width: 96px;
-	margin: 6px 20px 0 0;
-	image-rendering: pixelated;
+	width: 11ch;
+	margin: 4px 20px 0 0;
+	font: bold 14px/1.1 Menlo, Consolas, monospace;
+	color: #000033;
 }
 
 @media(max-width:700px) {
@@ -99,8 +100,8 @@ table.publications tr:nth-child(even) {
 		display: block;
 	}
 
-	.project img {
-		width: 64px;
+	.project .icon {
+		margin-bottom: 8px;
 	}
 
 	.projects {
