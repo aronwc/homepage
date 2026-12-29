@@ -154,19 +154,20 @@ function linkSources(root) {
 
 // Look of the chat box. It is sealed off from style.css, so its styles go here.
 const STYLE = `
-	/* open button: plain text instead of a round icon */
+	/* open button: a plain ">" above the text, which scrolls away with the page */
+	.chat-bubble-widget { position: absolute; top: 12px; bottom: auto; right: 12px; }
 	.bubble-button {
-		width: auto; height: auto; padding: 6px 14px;
-		background: white; color: #000033;
-		border: 1px solid #000033; border-radius: 0; box-shadow: none;
-		font: 400 18px 'Gill Sans', verdana;
+		width: 40px; height: 40px; padding: 0;
+		background: none; color: #000033;
+		border: none; border-radius: 0; box-shadow: none;
+		font: bold 20px Menlo, Consolas, monospace;
 	}
-	.bubble-button::after { content: "ask aron bot"; }
+	.bubble-button::after { content: ">"; }
 	.bubble-button:hover { background: #EEEEEE; transform: none; }
 	.bubble-button svg { display: none; }
 
 	/* window */
-	.chat-window { border: 1px solid #000033; border-radius: 0; box-shadow: none; }
+	.chat-window { position: fixed; bottom: 20px; right: 20px; max-height: calc(100vh - 40px); max-height: calc(100dvh - 40px); border: 1px solid #000033; border-radius: 0; box-shadow: none; }
 	.chat-header, .chat-input-area { background: white; border: none; }
 	.chat-header-title svg, .minimize-button { display: none; }
 
@@ -188,7 +189,7 @@ const STYLE = `
 
 	/* wide screens: opens as a column on the right instead of a pop-up */
 	@media(min-width:1250px) {
-		.chat-bubble-widget { top: 12.5vh; bottom: auto; right: 2%; width: 27%; height: 75vh; pointer-events: none; }
+		.chat-bubble-widget { position: fixed; top: 12.5vh; bottom: auto; right: 2%; width: 27%; height: 75vh; pointer-events: none; }
 		.chat-window { position: static; width: 100%; max-width: none; height: 100%; box-sizing: border-box; transition: none; }
 		.bubble-button { position: absolute; top: 0; right: 0; }
 		.bubble-button:not(.hidden) { pointer-events: auto; }
@@ -201,6 +202,7 @@ customElements.whenDefined("chat-bubble-snippet").then(() => {
 	// wording (the text box's sample question is the placeholder in index.html)
 	bot.translations = {
 		chatTitle: "aron bot",
+		openChatAriaLabel: "ask aron-bot",
 		chatEmptyTitle: "ask aron-bot",
 		chatEmptyDescription: "ai can be wrong"
 	};
@@ -208,6 +210,7 @@ customElements.whenDefined("chat-bubble-snippet").then(() => {
 	const sheet = new CSSStyleSheet();
 	sheet.replaceSync(STYLE);
 	root.adoptedStyleSheets = [...root.adoptedStyleSheets, sheet];
+	root.querySelector(".bubble-button").title = "ask aron-bot";
 	// tell style.css when the chat is open, so it can make room
 	const chat = root.querySelector(".chat-window");
 	new MutationObserver(() => document.body.classList.toggle("chat-open", chat.classList.contains("expanded")))
