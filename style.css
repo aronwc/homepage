@@ -160,12 +160,17 @@ table.publications tr:nth-child(even of :not([hidden])) {
 }
 
 @media(max-width:700px) {
+	/* too narrow to justify without big gaps */
 	.project {
-		display: block;
+		text-align: left;
+		-webkit-hyphens: manual;
+		hyphens: manual;
 	}
 
+	/* smaller icons, to leave room for the text beside them */
 	.project .icon {
-		margin-bottom: 8px;
+		font-size: 10px;
+		margin-right: 12px;
 	}
 
 	.projects {
