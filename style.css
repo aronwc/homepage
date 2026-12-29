@@ -74,11 +74,53 @@ table.publications tr:nth-child(even of :not([hidden])) {
 }
 
 .header {
+	margin-bottom: 1em;
+	text-wrap: balance; /* when a line wraps, avoid leaving one word alone */
+}
+
+.name {
+	font-size: 160%;
+	font-weight: 400;
+	margin-bottom: 0.2em;
+}
+
+.centers, .menu {
 	display: flex;
 	flex-wrap: wrap;
-	justify-content: space-between;
-	gap: 1em 2em;
-	margin-bottom: 1em;
+	gap: 0 1em;
+	margin-top: 1em;
+}
+
+/* when the centers don't fit on one line, stack them so they line up */
+@media(max-width:1350px) {
+	.centers {
+		display: grid;
+		grid-template-columns: max-content 1fr;
+	}
+
+	.centers a {
+		grid-column: 2;
+	}
+}
+
+/* when the menu doesn't fit on one line, line it up in columns */
+@media(max-width:900px) {
+	.menu {
+		display: grid;
+		grid-template-columns: repeat(4, max-content);
+	}
+}
+
+/* phones: "director:" goes on its own line above them */
+@media(max-width:700px) {
+	.centers, .centers a {
+		display: block;
+	}
+
+	.menu {
+		font-size: 18px;
+		row-gap: 0.4em;
+	}
 }
 
 .project {

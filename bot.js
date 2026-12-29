@@ -201,7 +201,7 @@ customElements.whenDefined("chat-bubble-snippet").then(() => {
 	const bot = document.querySelector("chat-bubble-snippet");
 	// wording (the text box's sample question is the placeholder in index.html)
 	bot.translations = {
-		chatTitle: "aron bot",
+		chatTitle: "[o_o]/ aron-bot",
 		openChatAriaLabel: "ask aron-bot",
 		chatEmptyTitle: "ask aron-bot",
 		chatEmptyDescription: "ai can be wrong"
