@@ -29,6 +29,28 @@ html {
 	padding: 2% 2% 2% 2%;
 }
 
+/* straight left and right edges */
+.main {
+	text-align: justify;
+}
+
+.header, .project-links, table, ul, pre {
+	text-align: left;
+}
+
+/* narrow screens: split long words, so justified lines don't get big gaps */
+@media(max-width:900px) {
+	.main {
+		-webkit-hyphens: auto;
+		hyphens: auto;
+	}
+
+	.header, .project-links, table, ul, pre, a {
+		-webkit-hyphens: manual;
+		hyphens: manual;
+	}
+}
+
 .bold {
 	font-weight: 400;
 }
