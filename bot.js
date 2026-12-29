@@ -154,7 +154,7 @@ function linkSources(root) {
 
 // Look of the chat box. It is sealed off from style.css, so its styles go here.
 const STYLE = `
-	/* open button: a plain ">" above the text, which scrolls away with the page */
+	/* open button: a plain ">_" above the text, which scrolls away with the page */
 	.chat-bubble-widget { position: absolute; top: 12px; bottom: auto; right: 12px; }
 	.bubble-button {
 		width: 40px; height: 40px; padding: 0;
@@ -162,7 +162,7 @@ const STYLE = `
 		border: none; border-radius: 0; box-shadow: none;
 		font: bold 20px Menlo, Consolas, monospace;
 	}
-	.bubble-button::after { content: ">"; }
+	.bubble-button::after { content: ">_"; }
 	.bubble-button:hover { background: #EEEEEE; transform: none; }
 	.bubble-button svg { display: none; }
 
